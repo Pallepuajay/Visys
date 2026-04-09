@@ -1,0 +1,503 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap');
+
+:root {
+  --bg-primary: #0a0a0e;
+  --bg-secondary: #141419;
+  --bg-glass: rgba(255, 255, 255, 0.05);
+  
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  
+  --accent-primary: #6366f1; /* Indigo */
+  --accent-secondary: #8b5cf6; /* Violet */
+  --accent-glow: rgba(99, 102, 241, 0.4);
+  
+  --success: #10b981;
+  --success-bg: rgba(16, 185, 129, 0.1);
+  --danger: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.1);
+  --warning: #f59e0b;
+  
+  --border-light: rgba(255, 255, 255, 0.1);
+  
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.12), transparent 40%),
+              radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.12), transparent 40%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Structural Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid var(--border-light);
+  background: rgba(10, 10, 14, 0.8);
+  backdrop-filter: blur(12px);
+  z-index: 10;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  padding: 1.5rem;
+  gap: 1.5rem;
+}
+
+/* Glass Panels */
+.panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(20px);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.panel-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editor-panel {
+  flex: 2;
+  position: relative;
+  overflow: hidden;
+}
+
+.analysis-panel {
+  flex: 1;
+  min-width: 320px;
+  max-width: 400px;
+  overflow-y: auto;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-size: 0.875rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: white;
+  box-shadow: 0 4px 14px 0 var(--accent-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px 0 var(--accent-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-success {
+  background: var(--success);
+  color: white;
+}
+.btn-success:hover {
+  background: #059669;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+}
+
+/* Score Dial */
+.score-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+  position: relative;
+}
+
+.score-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(var(--success) var(--score, 0%), var(--bg-glass) 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background 1s ease-out;
+}
+
+.score-circle::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  background: var(--bg-secondary);
+  border-radius: 50%;
+}
+
+.score-value {
+  position: relative;
+  font-size: 3rem;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items:baseline;
+}
+
+.score-unit {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-left: 0.25rem;
+}
+
+.score-label {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Skill Chips */
+.skills-section {
+  margin-top: 2rem;
+}
+
+.skills-header {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skill-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.skill-chip.match {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.skill-chip.missing {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.2);
+  cursor: pointer;
+}
+
+.skill-chip.missing:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.skill-chip.missing::after {
+  content: '+';
+  font-weight: bold;
+  font-size: 1rem;
+  margin-left: 0.25rem;
+}
+
+/* Select/Input */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.input-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.form-control {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  color: white;
+  font-family: inherit;
+  font-size: 0.875rem;
+  outline: none;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.form-control:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.form-control option {
+  background: var(--bg-secondary);
+  color: white;
+}
+
+/* File Upload styling */
+.upload-dropzone {
+  border: 2px dashed var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+  transition: all 0.2s;
+  cursor: pointer;
+  height: 100%;
+  color: var(--text-secondary);
+}
+
+.upload-dropzone:hover {
+  border-color: var(--accent-primary);
+  background: var(--bg-glass);
+  color: var(--text-primary);
+}
+
+/* Document Viewer */
+.document-container {
+  flex: 1;
+  background: #f1f5f9;
+  border-radius: var(--radius-md);
+  overflow-y: auto;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.document-page {
+  background: white;
+  width: 100%;
+  max-width: 800px;
+  min-height: 1000px; /* A4 aspect ratio approx */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  padding: 3rem;
+  position: relative;
+  color: #334155;
+}
+
+/* Resume Formatting Mock */
+.doc-header {
+  text-align: center;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.doc-name {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.doc-contact {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-top: 0.5rem;
+}
+
+.doc-section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.doc-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* Highlights */
+.highlight-match {
+  background-color: rgba(16, 185, 129, 0.2);
+  border-bottom: 2px solid var(--success);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+.highlight-missing-target {
+  cursor: pointer;
+  background-color: rgba(99, 102, 241, 0.1);
+  border: 2px dashed var(--accent-primary);
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-primary);
+  transition: all 0.2s;
+}
+
+.highlight-missing-target:hover {
+  background-color: rgba(99, 102, 241, 0.2);
+}
+
+/* Live Element */
+.live-edit-input {
+  width: 100%;
+  background: white;
+  border: 1px solid var(--accent-primary);
+  padding: 0.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #0f172a;
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  outline: none;
+}
+
+/* Canvas Wrapper Shadow */
+.pdf-page-shadow {
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    margin: 0 auto;
+}
+
+/* 
+ * ----------------------------------------
+ * REACT-PDF CUSTOM INLINE EDITOR HACKS 
+ * ----------------------------------------
+ */
+
+.react-pdf__Page__textContent .editable-pdf-span {
+    outline: none !important;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    cursor: text;
+    border-radius: 3px;
+}
+
+.react-pdf__Page__textContent .editable-pdf-span:hover {
+    border: 1px dashed rgba(99, 102, 241, 0.4);
+    background: rgba(255, 255, 255, 0.3) !important;
+}
+
+.react-pdf__Page__textContent .editable-pdf-span:focus {
+    border: 2px dashed #4f46e5 !important;
+    background: white !important;
+    color: black !important;
+    z-index: 1000 !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.react-pdf__Page__textContent .edited-span {
+    background: white !important;
+    color: black !important;
+    border-bottom: 2px dotted #10b981 !important;
+    z-index: 500 !important;
+}
